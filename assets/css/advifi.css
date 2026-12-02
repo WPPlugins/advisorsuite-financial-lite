@@ -1,0 +1,318 @@
+/* AdvisorSuite Financial — calculator styles. Scoped under .advifi-card. */
+
+.advifi-card {
+	--advifi-primary: #0f7d7a;
+	--advifi-accent: #c1841f;
+	--advifi-ink: #0b0b0b;
+	--advifi-ink-2: #52514e;
+	--advifi-muted: #898781;
+	--advifi-line: #e1e0d9;
+	--advifi-surface: #fcfcfb;
+	box-sizing: border-box;
+	background: var(--advifi-surface);
+	border: 1px solid var(--advifi-line);
+	border-radius: 12px;
+	padding: 20px;
+	margin: 24px 0;
+	color: var(--advifi-ink);
+	font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+	font-size: 15px;
+	line-height: 1.45;
+}
+.advifi-card *,
+.advifi-card *::before,
+.advifi-card *::after {
+	box-sizing: border-box;
+}
+
+.advifi-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 16px;
+}
+.advifi-head-left {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+}
+.advifi-logo {
+	max-height: 40px;
+	max-width: 160px;
+	width: auto;
+	height: auto;
+}
+.advifi-title {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 650;
+	color: var(--advifi-ink);
+}
+/* Doubled class beats the later `.advifi-input { width: 100% }` rule. */
+.advifi-input.advifi-currency {
+	width: auto;
+	flex: none;
+}
+
+.advifi-body {
+	display: grid;
+	grid-template-columns: minmax(240px, 320px) 1fr;
+	gap: 24px;
+}
+@media (max-width: 760px) {
+	.advifi-body {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Form */
+.advifi-form {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.advifi-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-weight: 500;
+}
+.advifi-field-label {
+	font-size: 13px;
+	color: var(--advifi-ink-2);
+}
+.advifi-help {
+	font-size: 12px;
+	font-weight: 400;
+	color: var(--advifi-muted);
+}
+.advifi-input {
+	width: 100%;
+	padding: 8px 10px;
+	border: 1px solid var(--advifi-line);
+	border-radius: 8px;
+	background: #fff;
+	color: var(--advifi-ink);
+	font: inherit;
+}
+.advifi-input:focus {
+	outline: 2px solid var(--advifi-primary);
+	outline-offset: 1px;
+	border-color: var(--advifi-primary);
+}
+.advifi-input-wrap {
+	position: relative;
+	display: block;
+}
+.advifi-input-wrap.is-money::before {
+	content: "$";
+	position: absolute;
+	left: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: var(--advifi-muted);
+	pointer-events: none;
+}
+.advifi-input-wrap.is-money .advifi-input {
+	padding-left: 24px;
+}
+.advifi-input-wrap.is-pct::after {
+	content: "%";
+	position: absolute;
+	right: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: var(--advifi-muted);
+	pointer-events: none;
+}
+.advifi-input-wrap.is-pct .advifi-input {
+	padding-right: 26px;
+}
+
+/* Results */
+.advifi-results {
+	min-width: 0;
+}
+.advifi-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 10px;
+	margin-bottom: 16px;
+}
+.advifi-stat {
+	background: #f9f9f7;
+	border: 1px solid var(--advifi-line);
+	border-radius: 10px;
+	padding: 10px 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+.advifi-stat-label {
+	font-size: 12px;
+	color: var(--advifi-ink-2);
+}
+.advifi-stat-value {
+	font-size: 19px;
+	font-weight: 700;
+	color: var(--advifi-ink);
+}
+.advifi-stat.is-good .advifi-stat-value {
+	color: #006300;
+}
+.advifi-stat.is-warn .advifi-stat-value {
+	color: #b02a2a;
+}
+
+.advifi-chartwrap {
+	position: relative;
+	margin-bottom: 8px;
+}
+.advifi-canvas {
+	display: block;
+	width: 100%;
+}
+.advifi-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+	font-size: 12.5px;
+	color: var(--advifi-ink-2);
+	margin-top: 4px;
+}
+.advifi-legend-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+.advifi-swatch {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border-radius: 3px;
+	border: 2px solid transparent;
+}
+.advifi-swatch-dashed {
+	border-style: dashed;
+}
+.advifi-tooltip {
+	position: absolute;
+	z-index: 5;
+	background: #fff;
+	border: 1px solid var(--advifi-line);
+	border-radius: 8px;
+	box-shadow: 0 4px 14px rgba(11, 11, 11, 0.12);
+	padding: 8px 10px;
+	font-size: 12.5px;
+	pointer-events: none;
+	white-space: nowrap;
+}
+.advifi-tooltip .advifi-swatch {
+	margin-right: 5px;
+}
+
+/* Amortization / payoff tables */
+.advifi-details {
+	margin: 8px 0 12px;
+}
+.advifi-details summary {
+	cursor: pointer;
+	font-weight: 600;
+	font-size: 14px;
+	color: var(--advifi-primary);
+}
+.advifi-tablewrap {
+	overflow-x: auto;
+	margin-top: 8px;
+}
+.advifi-table {
+	border-collapse: collapse;
+	width: 100%;
+	font-size: 13.5px;
+	font-variant-numeric: tabular-nums;
+}
+.advifi-table th,
+.advifi-table td {
+	text-align: right;
+	padding: 6px 10px;
+	border-bottom: 1px solid var(--advifi-line);
+	white-space: nowrap;
+}
+.advifi-table th:first-child,
+.advifi-table td:first-child {
+	text-align: left;
+}
+.advifi-table th {
+	color: var(--advifi-ink-2);
+	font-weight: 600;
+}
+
+.advifi-note {
+	background: #f6f2e8;
+	border: 1px solid #e7dcc2;
+	border-radius: 8px;
+	padding: 10px 12px;
+	font-size: 13.5px;
+	margin: 8px 0;
+}
+
+.advifi-disclaimer {
+	margin: 12px 0 0;
+	font-size: 12px;
+	color: var(--advifi-muted);
+	border-top: 1px solid var(--advifi-line);
+	padding-top: 10px;
+}
+/* Opt-in AdvisorSuite badge. Shown only when the site owner enables it in
+   settings, so it is allowed to carry real visual weight: full-width lockup at
+   the top of the results column, large brand mark, product name on its own
+   line. Never rendered when the option is off. */
+.advifi-brandbar {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 18px;
+	padding: 14px 16px;
+	background: #ecf5f4;
+	border: 1px solid #cbe2e0;
+	border-left: 6px solid var(--advifi-primary);
+	border-radius: 10px;
+	line-height: 1.25;
+	color: var(--advifi-ink-2);
+}
+.advifi-brandbar-mark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 40px;
+	height: 40px;
+	border-radius: 9px;
+	background: var(--advifi-primary);
+	color: #fff;
+	font-size: 17px;
+	font-weight: 800;
+	letter-spacing: 0.5px;
+}
+.advifi-brandbar-text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+.advifi-brandbar strong {
+	color: var(--advifi-primary);
+	font-size: 16px;
+	font-weight: 800;
+	letter-spacing: -0.1px;
+}
+.advifi-brandbar-eyebrow {
+	font-size: 11.5px;
+	font-weight: 600;
+	letter-spacing: 0.5px;
+	text-transform: uppercase;
+	color: var(--advifi-muted);
+}
+
